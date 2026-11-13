@@ -34,5 +34,3 @@ def test_count_error_state(logged_client, user):
     response = logged_client.get("/tasks/count?state=raro")
     assert response.get_data(as_text=True) == "Estado no válido: usa pending, done o all."
     assert response.status_code == 400
-
-

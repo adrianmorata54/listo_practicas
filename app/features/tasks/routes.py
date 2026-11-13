@@ -1,4 +1,4 @@
-from flask import abort, flash, redirect, render_template, url_for, request
+from flask import abort, flash, redirect, render_template, request, url_for
 from flask_login import current_user, login_required
 
 from app.features.tasks import services, tasks_bp
@@ -26,7 +26,7 @@ def count():
         shown = len([t for t in tasks if not t.done])
     elif state == "done":
         shown = len([t for t in tasks if t.done])
-    else: # state == "all"
+    else:  # state == "all"
         shown = len(tasks)
 
     return f"{shown} de {len(tasks)}"
